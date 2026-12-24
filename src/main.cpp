@@ -2,6 +2,7 @@
 #include <vector>
 #include <stdexcept>
 #include <optional>
+#include <utility>
 using namespace std;
 
 class FullCopyStore
@@ -33,22 +34,20 @@ explicit FullCopyStore(int numberOfKeys)
 
     vector<optional<int>> initialVersion(numberOfKeys, nullopt);
 
-    versions.push_back(initialVersion);
+versions.push_back(std::move(initialVersion));}
+
+int update(int parentVersion, int key, int value)
+{
+    validate(parentVersion, key);
+
+    vector<optional<int>> newVersion = versions.at(parentVersion); // can't use move here it will break immutability of parent version
+
+    newVersion.at(key) = value;
+
+    versions.push_back(std::move(newVersion));
+
+    return versions.size() - 1;
 }
-
-    int update(int parentVersion, int key, int value) // which version do we want to copy and update, which index/key , and what is the new value
-    {
-        validate(parentVersion, key);
-
-        vector<optional<int>> newVersion = versions.at(parentVersion);
-
-        newVersion.at(key) = value;
-
-        versions.push_back(newVersion); // add it to the versions vector at the end to be the last version
-
-        return versions.size() - 1; // representing the new version ID, which is the index of the last element in the versions vector
-    }
-
     std::optional<int> get(int versionID, int key) const // const to ensure immutability
     {
         validate(versionID, key);
