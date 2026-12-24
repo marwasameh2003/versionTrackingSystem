@@ -1,12 +1,13 @@
 #include <iostream>
 #include <vector>
 #include <stdexcept>
+#include <optional>
 using namespace std;
 
 class FullCopyStore
 {
 private:
-    vector<vector<int>> versions;               // every version is a vector of integers representing the configuration parameters
+    vector<vector<optional<int>>> versions;     // every version is a vector of integers representing the configuration parameters , optional<int> is used to represent the possibility of a parameter being unset or null in current version
     void validate(int versionID, int key) const // helper function to validate versionID and key whether they exist or not
     {
         if (versionID < 0 || versionID >= versions.size())
@@ -23,14 +24,14 @@ private:
 public:
     FullCopyStore()
     {
-        versions.push_back({30, 3, 100}); // assuming this is the initial configuration: timeout=30, retries=3, bufferSize=100
+        versions.push_back({nullopt, nullopt, nullopt}); // starting with an initial version with 3 unset parameters
     }
 
     int update(int parentVersion, int key, int value) // which version do we want to copy and update, which index/key , and what is the new value
     {
         validate(parentVersion, key);
 
-        vector<int> newVersion = versions.at(parentVersion);
+        vector<optional<int>> newVersion = versions.at(parentVersion);
 
         newVersion.at(key) = value;
 
@@ -39,27 +40,44 @@ public:
         return versions.size() - 1; // representing the new version ID, which is the index of the last element in the versions vector
     }
 
-    int get(int versionID, int key) const
+    std::optional<int> get(int versionID, int key) const // const to ensure immutability
     {
         validate(versionID, key);
 
         return versions.at(versionID).at(key);
     }
 };
-
 int main()
 {
     FullCopyStore store;
 
     try
     {
-        cout << store.get(100, 0) << endl;
+        optional<int> result = store.get(0, 0);
+
+        if (result.has_value())
+        {
+            cout << result.value() << endl;
+        }
+        else
+        {
+            cout << "Value is missing" << endl;
+        }
+
+        int v1 = store.update(0, 0, 30);
+
+        cout << "V1 Timeout: "
+             << store.get(v1, 0).value() << endl;
+
+        int v2 = store.update(v1, 1, 0);
+
+        cout << "V2 Retries: "
+             << store.get(v2, 1).value() << endl;
     }
     catch (const out_of_range &error)
     {
         cout << "Error: " << error.what() << endl;
     }
 
-    cout << "Program is still running" << endl;
     return 0;
 }
