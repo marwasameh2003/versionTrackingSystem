@@ -22,10 +22,19 @@ private:
     }
 
 public:
-    FullCopyStore()
+explicit FullCopyStore(int numberOfKeys)
+{
+    if (numberOfKeys <= 0)
     {
-        versions.push_back({nullopt, nullopt, nullopt}); // starting with an initial version with 3 unset parameters
+        throw invalid_argument(
+            "Number of keys must be positive"
+        );
     }
+
+    vector<optional<int>> initialVersion(numberOfKeys, nullopt);
+
+    versions.push_back(initialVersion);
+}
 
     int update(int parentVersion, int key, int value) // which version do we want to copy and update, which index/key , and what is the new value
     {
@@ -49,35 +58,24 @@ public:
 };
 int main()
 {
-    FullCopyStore store;
 
     try
     {
-        optional<int> result = store.get(0, 0);
+            FullCopyStore store(-9);
 
-        if (result.has_value())
-        {
-            cout << result.value() << endl;
-        }
-        else
-        {
-            cout << "Value is missing" << endl;
-        }
+        int v3 = store.update(0, 999, 500);
 
-        int v1 = store.update(0, 0, 30);
-
-        cout << "V1 Timeout: "
-             << store.get(v1, 0).value() << endl;
-
-        int v2 = store.update(v1, 1, 0);
-
-        cout << "V2 Retries: "
-             << store.get(v2, 1).value() << endl;
+cout << "Last key: "
+     << store.get(v3, 999).value() << endl;
     }
     catch (const out_of_range &error)
     {
         cout << "Error: " << error.what() << endl;
     }
+    catch (const invalid_argument& error)
+{
+    cout << "Error: " << error.what() << endl;
+}
 
     return 0;
 }
