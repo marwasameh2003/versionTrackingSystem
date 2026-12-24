@@ -10,10 +10,10 @@ private:
     vector<vector<optional<int>>> versions;     // every version is a vector of integers representing the configuration parameters , optional<int> is used to represent the possibility of a parameter being unset or null in current version
     void validate(int versionID, int key) const // helper function to validate versionID and key whether they exist or not
     {
-        if (versionID < 0 || versionID >= versions.size())
-        {
-            throw out_of_range("Version does not exist");
-        }
+       if (!versionExists(versionID))
+{
+    throw out_of_range("Version does not exist");
+}
 
         if (key < 0 || key >= versions.at(versionID).size())
         {
@@ -55,27 +55,56 @@ explicit FullCopyStore(int numberOfKeys)
 
         return versions.at(versionID).at(key);
     }
+size_t getVersionCount() const
+{
+    return versions.size();
+}
+bool versionExists(int versionID) const
+{
+    return versionID >= 0 &&
+           static_cast<size_t>(versionID) < versions.size();
+}
 };
 int main()
 {
-
     try
     {
-            FullCopyStore store(-9);
+        FullCopyStore store(3);
 
-        int v3 = store.update(0, 999, 500);
+        cout << "Initial versions: "
+             << store.getVersionCount() << endl;
 
-cout << "Last key: "
-     << store.get(v3, 999).value() << endl;
+        int v1 = store.update(0, 0, 30);
+
+        int v2 = store.update(v1, 1, 3);
+
+        int v3 = store.update(v1, 2, 100);
+
+        cout << "Total versions: "
+             << store.getVersionCount() << endl;
+
+        cout << boolalpha; // to print boolean values as true/false instead of 1/0
+
+        cout << "Version 2 exists: "
+             << store.versionExists(2) << endl;
+
+        cout << "Version 10 exists: "
+             << store.versionExists(10) << endl;
+
+        cout << "V2 retries: "
+             << store.get(v2, 1).value() << endl;
+
+        cout << "V3 retries exists: "
+             << store.get(v3, 1).has_value() << endl;
     }
-    catch (const out_of_range &error)
+    catch (const out_of_range& error)
     {
         cout << "Error: " << error.what() << endl;
     }
     catch (const invalid_argument& error)
-{
-    cout << "Error: " << error.what() << endl;
-}
+    {
+        cout << "Error: " << error.what() << endl;
+    }
 
     return 0;
 }
