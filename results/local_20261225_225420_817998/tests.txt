@@ -1,0 +1,100 @@
+full_copy
+[PASS] T01 Read unknown version
+[PASS] T02 Update unknown version
+[PASS] T03 Negative version
+[PASS] T04 Read invalid key
+[PASS] T05 Update invalid key
+[PASS] T06 Negative key
+[PASS] T07 Unset key after another key changes
+[PASS] T08 Zero is a value
+[PASS] T09 Bad parent leaves no version or ID gap
+[PASS] T10 Historical reads
+[PASS] T11 Branch inherits selected parent
+[PASS] T12 Repeated updates preserve every value
+[PASS] T13 Negative capacity
+[PASS] T14 Zero capacity
+[PASS] T15 Last valid key
+[PASS] T16 Key equal to capacity
+[PASS] T17 One key
+[PASS] T18 All keys initially missing
+[PASS] T19 Initial version count
+[PASS] T20 One new version per update
+[PASS] T21 Retained versions exist
+[PASS] T22 Unknown version
+[PASS] T23 Negative version does not exist
+[PASS] T24 Branch isolation
+[PASS] T25 Failed key update preserves count and contents
+Total: 25
+Passed: 25
+Failed: 0
+delta_chain
+[PASS] T01 Read unknown version
+[PASS] T02 Update unknown version
+[PASS] T03 Negative version
+[PASS] T04 Read invalid key
+[PASS] T05 Update invalid key
+[PASS] T06 Negative key
+[PASS] T07 Unset key after another key changes
+[PASS] T08 Zero is a value
+[PASS] T09 Bad parent leaves no version or ID gap
+[PASS] T10 Historical reads
+[PASS] T11 Branch inherits selected parent
+[PASS] T12 Repeated updates preserve every value
+[PASS] T13 Negative capacity
+[PASS] T14 Zero capacity
+[PASS] T15 Last valid key
+[PASS] T16 Key equal to capacity
+[PASS] T17 One key
+[PASS] T18 All keys initially missing
+[PASS] T19 Initial version count
+[PASS] T20 One new version per update
+[PASS] T21 Retained versions exist
+[PASS] T22 Unknown version
+[PASS] T23 Negative version does not exist
+[PASS] T24 Branch isolation
+[PASS] T25 Failed key update preserves count and contents
+[PASS] T26 Deep chain with 10000 updates
+[PASS] T27 Follow parent links across branches
+Total: 27
+Passed: 27
+Failed: 0
+persistent_tree
+[PASS] T01 Read unknown version
+[PASS] T02 Update unknown version
+[PASS] T03 Negative version
+[PASS] T04 Read invalid key
+[PASS] T05 Update invalid key
+[PASS] T06 Negative key
+[PASS] T07 Unset key after another key changes
+[PASS] T08 Zero is a value
+[PASS] T09 Bad parent leaves no version or ID gap
+[PASS] T10 Historical reads
+[PASS] T11 Branch inherits selected parent
+[PASS] T12 Repeated updates preserve every value
+[PASS] T13 Negative capacity
+[PASS] T14 Zero capacity
+[PASS] T15 Last valid key
+[PASS] T16 Key equal to capacity
+[PASS] T17 One key
+[PASS] T18 All keys initially missing
+[PASS] T19 Initial version count
+[PASS] T20 One new version per update
+[PASS] T21 Retained versions exist
+[PASS] T22 Unknown version
+[PASS] T23 Negative version does not exist
+[PASS] T24 Branch isolation
+[PASS] T25 Failed key update preserves count and contents
+[PASS] T26 Update one leaf and preserve the other
+[PASS] T27 Uneven range split and branching
+[PASS] T28 Sparse keys and stored zero
+Total: 28
+Passed: 28
+Failed: 0
+differential
+Seed 618, keys 3, updates 3
+[PASS] 12 version/key pairs
+Seed 42, keys 8, updates 2000
+[PASS] 16008 version/key pairs
+Seed 2026, keys 31, updates 3000
+[PASS] 93031 version/key pairs
+All histories matched.
